@@ -84,6 +84,11 @@
           url: http://vikunja.documents.svc.cluster.local:3456
           key: "{{HOMEPAGE_VAR_VIKUNJA_KEY}}"
           enableTaskList: true
+    - Mealie:
+        href: https://recipes.lab.example.com
+        icon: mealie.png
+        description: Recipes
+        siteMonitor: http://mealie.documents.svc.cluster.local:9000/api/app/about
     - FreshRSS:
         href: https://rss.lab.example.com
         icon: freshrss.png

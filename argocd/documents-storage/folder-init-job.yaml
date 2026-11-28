@@ -24,6 +24,9 @@ spec:
               # Vikunja runs as 1000 (its DB is on its own PVC)
               mkdir -p /data/vikunja/files /data/vikunja-backups
               chown 1000:1000 /data/vikunja /data/vikunja/files /data/vikunja-backups
+              # Mealie's backup job runs as 1000 (its data is on its own PVC)
+              mkdir -p /data/mealie-backups
+              chown 1000:1000 /data/mealie-backups
               # FreshRSS backups are written by a root job (data is on its own PVC)
               mkdir -p /data/freshrss-backups
           volumeMounts:

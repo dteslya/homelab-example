@@ -174,6 +174,11 @@ endpoints:
     url: http://vikunja.documents.svc.cluster.local:3456/health
     conditions: ["[STATUS] == 200"]
     <<: *app
+  - name: mealie
+    group: documents
+    url: http://mealie.documents.svc.cluster.local:9000/api/app/about
+    conditions: ["[STATUS] == 200"]
+    <<: *app
   - name: freshrss
     group: documents
     url: http://freshrss.documents.svc.cluster.local/api/  # not behind OIDC
@@ -353,6 +358,7 @@ endpoints:
   - { name: prowlarr, url: "https://prowlarr.lab.example.com/", <<: *gateway }
   - { name: qbittorrent, url: "https://qbittorrent.lab.example.com/", <<: *gateway }
   - { name: radarr, url: "https://radarr.lab.example.com/", <<: *gateway }
+  - { name: recipes, url: "https://recipes.lab.example.com/", <<: *gateway }
   - { name: sabnzbd, url: "https://sabnzbd.lab.example.com/", <<: *gateway }
   - { name: seerr, url: "https://seerr.lab.example.com/", <<: *gateway }
   - { name: slskd, url: "https://slskd.lab.example.com/", <<: *gateway }

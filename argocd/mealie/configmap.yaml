@@ -1,0 +1,35 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: mealie-env
+  namespace: documents
+data:
+  BASE_URL: https://recipes.lab.example.com
+  TZ: Etc/UTC
+  # The pod already runs as 1000, so the entrypoint skips its root chown/gosu step
+  PUID: "1000"
+  PGID: "1000"
+  # One Uvicorn worker keeps memory around 300 MiB
+  UVICORN_WORKERS: "1"
+  DB_ENGINE: sqlite
+  # No self-signup. Accounts come from Pocket ID (created on first login) or
+  # from the local admin.
+  ALLOW_SIGNUP: "false"
+  # Pocket ID login. OIDC_CLIENT_ID and OIDC_CLIENT_SECRET come from the
+  # mealie-oidc secret. No auto-redirect, so the local admin login stays
+  # reachable as a break-glass account.
+  OIDC_AUTH_ENABLED: "true"
+  OIDC_SIGNUP_ENABLED: "true"
+  OIDC_CONFIGURATION_URL: https://id.lab.example.com/.well-known/openid-configuration
+  OIDC_PROVIDER_NAME: Pocket ID
+  OIDC_AUTO_REDIRECT: "false"
+  OIDC_REMEMBER_ME: "true"
+  # Pocket ID users are created by the admin, and their email_verified claim
+  # is often false
+  OIDC_REQUIRES_EMAIL_VERIFICATION: "false"
+  # Outgoing mail (password resets, invites) via the lab relay, no auth
+  SMTP_HOST: smtp-relay.mail.svc.cluster.local
+  SMTP_PORT: "25"
+  SMTP_AUTH_STRATEGY: NONE
+  SMTP_FROM_NAME: Mealie
+  SMTP_FROM_EMAIL: mealie@lab.example.com

@@ -1,0 +1,63 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mealie
+  namespace: documents
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: mealie
+  template:
+    metadata:
+      labels:
+        app: mealie
+    spec:
+      # Everything here uses DNS names, so skip the <SERVICE>_PORT env vars
+      enableServiceLinks: false
+      securityContext:
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+      containers:
+        - name: mealie
+          # API + frontend in one image
+          image: ghcr.io/mealie-recipes/mealie:v3.31.0
+          envFrom:
+            - configMapRef:
+                name: mealie-env
+            # Optional so Mealie starts before the Pocket ID client exists
+            - secretRef:
+                name: mealie-oidc
+                optional: true
+          ports:
+            - name: http
+              containerPort: 9000
+          # First start runs DB migrations
+          startupProbe:
+            httpGet:
+              path: /api/app/about
+              port: 9000
+            periodSeconds: 10
+            failureThreshold: 30
+          readinessProbe:
+            httpGet:
+              path: /api/app/about
+              port: 9000
+            periodSeconds: 10
+          volumeMounts:
+            - name: data
+              mountPath: /app/data
+          resources:
+            requests:
+              cpu: 100m
+              memory: 256Mi
+            limits:
+              memory: 1Gi
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: mealie-data-iscsi

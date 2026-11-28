@@ -1,0 +1,14 @@
+# Block storage (ext4 on iSCSI) for all of /app/data: the SQLite DB
+# (mealie.db) and the recipe images under recipes/.
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: mealie-data-iscsi
+  namespace: documents
+spec:
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: truenas-iscsi-config
+  resources:
+    requests:
+      storage: 5Gi
