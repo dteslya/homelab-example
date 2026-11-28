@@ -1,8 +1,7 @@
 apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 resources:
-  # Uncomment once the Pocket ID client exists and its secret is sealed (see README)
-  # - secret-oidc.yaml
+  - secret-oidc.yaml
   - configmap.yaml
   - pvc.yaml
   - deployment.yaml
