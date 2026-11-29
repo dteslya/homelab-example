@@ -73,17 +73,6 @@
           key: "{{HOMEPAGE_VAR_KARAKEEP_KEY}}"
           # the widget shows at most 4 fields
           fields: ["bookmarks", "favorites", "lists", "tags"]
-    - Vikunja:
-        href: https://tasks.lab.example.com
-        icon: vikunja.png
-        siteMonitor: http://vikunja.documents.svc.cluster.local:3456/health
-        widget:
-          type: vikunja
-          # version 2 is for Vikunja v1.0.0-rc4 and later
-          version: 2
-          url: http://vikunja.documents.svc.cluster.local:3456
-          key: "{{HOMEPAGE_VAR_VIKUNJA_KEY}}"
-          enableTaskList: true
     - Mealie:
         href: https://recipes.lab.example.com
         icon: mealie.png

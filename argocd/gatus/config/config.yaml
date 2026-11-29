@@ -169,11 +169,6 @@ endpoints:
     url: http://karakeep.documents.svc.cluster.local:3000/api/health
     conditions: ["[STATUS] == 200"]
     <<: *app
-  - name: vikunja
-    group: documents
-    url: http://vikunja.documents.svc.cluster.local:3456/health
-    conditions: ["[STATUS] == 200"]
-    <<: *app
   - name: mealie
     group: documents
     url: http://mealie.documents.svc.cluster.local:9000/api/app/about
@@ -364,7 +359,6 @@ endpoints:
   - { name: slskd, url: "https://slskd.lab.example.com/", <<: *gateway }
   - { name: sonarr, url: "https://sonarr.lab.example.com/", <<: *gateway }
   - { name: status, url: "https://status.lab.example.com/", <<: *gateway }
-  - { name: tasks, url: "https://tasks.lab.example.com/", <<: *gateway }
 
 # Pushed by each TrueNAS Cloud Sync task's post-script (see README). A failed
 # sync never runs the post-script, so a missed 26h heartbeat raises the alert.
