@@ -23,7 +23,7 @@ spec:
       containers:
         - name: icloudpd
           # https://github.com/icloud-photos-downloader/icloud_photos_downloader/releases
-          image: icloudpd/icloudpd:1.34.0
+          image: icloudpd/icloudpd:1.35.0
           # Password and MFA code are entered in the web UI (see README). The
           # session token is persisted in /config, so restarts don't need them
           # again until Apple expires the session (~every 2 months).
