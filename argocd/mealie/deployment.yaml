@@ -25,7 +25,7 @@ spec:
       containers:
         - name: mealie
           # API + frontend in one image
-          image: ghcr.io/mealie-recipes/mealie:v3.31.0
+          image: ghcr.io/mealie-recipes/mealie:v3.32.0
           envFrom:
             - configMapRef:
                 name: mealie-env
