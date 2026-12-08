@@ -278,17 +278,19 @@ endpoints:
     <<: *app
 
   # --- Internet (WAN uplink): IP, DNS and HTTPS checked separately ---
-  # Alert emails go out through iCloud, so they arrive once the uplink is back.
+  # Pings are dashboard-only (ICMP drops are flaky); dns-upstream and
+  # https-google carry the alerts. Emails go out through iCloud, so they
+  # arrive once the uplink is back.
   - name: ping-cloudflare
     group: internet
     url: icmp://1.1.1.1
+    interval: 1m
     conditions: ["[CONNECTED] == true"]
-    <<: *app
   - name: ping-google
     group: internet
     url: icmp://8.8.8.8
+    interval: 1m
     conditions: ["[CONNECTED] == true"]
-    <<: *app
   # Public name through gw's dnsmasq, i.e. its upstream forwarding.
   - name: dns-upstream
     group: internet
