@@ -30,7 +30,7 @@ spec:
       containers:
         - name: beets
           # https://www.linuxserver.io/our-images
-          image: lscr.io/linuxserver/beets:2.14.1-ls358
+          image: lscr.io/linuxserver/beets:2.15.0-ls364
           env:
             - name: PUID
               value: "1000"
