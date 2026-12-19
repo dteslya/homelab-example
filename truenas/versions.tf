@@ -12,7 +12,7 @@ terraform {
     # JSON-RPC 2.0 over WebSocket (/api/current); the REST API is deprecated
     truenas = {
       source  = "PjSalty/truenas"
-      version = "3.4.0"
+      version = "3.5.0"
     }
   }
 }
