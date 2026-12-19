@@ -26,7 +26,7 @@ variable "kubernetes_version" {
 variable "talos_version" {
   description = "Talos Linux version to use for the disk images and machine configs."
   type        = string
-  default     = "v1.14.6"
+  default     = "v1.14.8"
 }
 
 # ============================================================

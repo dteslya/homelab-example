@@ -6,7 +6,7 @@
 cluster_name        = "talos-k8s"
 cluster_endpoint_ip = "192.168.1.100"
 kubernetes_version  = "1.36.0"
-talos_version       = "v1.14.6"
+talos_version       = "v1.14.8"
 
 # --- Talos image ---------------------------------------------
 # From ./scripts/import-talos-image.sh: the alias it prints and the
