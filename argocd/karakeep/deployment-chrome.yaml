@@ -20,7 +20,7 @@ spec:
         - name: chrome
           # Karakeep's own headless Chrome image. The entrypoint adds
           # --no-sandbox and the DevTools port 9222, don't override them.
-          image: ghcr.io/karakeep-app/karakeep-chrome:157.0.8103.78-r1
+          image: ghcr.io/karakeep-app/karakeep-chrome:158.0.8127.88-r1
           args:
             - --disable-gpu
             - --disable-dev-shm-usage

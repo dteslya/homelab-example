@@ -54,7 +54,7 @@ spec:
           serviceAccountName: sealed-secrets-backup
           containers:
             - name: dump
-              image: alpine/kubectl:1.37.2
+              image: alpine/kubectl:1.38.0
               command:
                 - sh
                 - -c

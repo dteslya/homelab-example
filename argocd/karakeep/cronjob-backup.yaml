@@ -35,7 +35,7 @@ spec:
             runAsGroup: 0
           containers:
             - name: sqlite-backup
-              image: docker.io/keinos/sqlite3:3.54.1
+              image: docker.io/keinos/sqlite3:3.55.0
               command:
                 - sh
                 - -c

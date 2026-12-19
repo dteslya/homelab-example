@@ -22,7 +22,7 @@ spec:
         - name: metube
           # https://github.com/alexta69/metube/tags — each tag bundles the
           # current yt-dlp stable, so bump it when downloads start failing
-          image: ghcr.io/alexta69/metube:2026.12.08
+          image: ghcr.io/alexta69/metube:2026.12.17
           env:
             - name: PUID
               value: "1000"

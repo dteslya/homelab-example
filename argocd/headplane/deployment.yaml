@@ -18,7 +18,7 @@ spec:
       containers:
         - name: headplane
           # Check headscale compatibility in the release notes before bumping
-          image: ghcr.io/tale/headplane:0.8.2
+          image: ghcr.io/tale/headplane:0.8.3
           env:
             - name: TZ
               value: "Etc/UTC"
