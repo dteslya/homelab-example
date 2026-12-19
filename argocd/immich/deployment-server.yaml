@@ -18,7 +18,7 @@ spec:
       containers:
         - name: immich-server
           # https://github.com/immich-app/immich/releases — keep in lockstep with immich-machine-learning
-          image: ghcr.io/immich-app/immich-server:v3.4.2
+          image: ghcr.io/immich-app/immich-server:v3.4.3
           envFrom:
             - configMapRef:
                 name: immich-env
