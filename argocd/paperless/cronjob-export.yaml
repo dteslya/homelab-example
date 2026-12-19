@@ -31,7 +31,7 @@ spec:
             runAsGroup: 1000
           containers:
             - name: export
-              image: ghcr.io/paperless-ngx/paperless-ngx:3.5.1
+              image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
               workingDir: /usr/src/paperless/src
               command:
                 - python3
