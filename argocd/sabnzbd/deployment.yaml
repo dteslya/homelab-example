@@ -21,7 +21,7 @@ spec:
       containers:
         - name: sabnzbd
           # https://www.linuxserver.io/our-images
-          image: lscr.io/linuxserver/sabnzbd:5.2.0-ls288
+          image: lscr.io/linuxserver/sabnzbd:5.2.1-ls291
           env:
             - name: PUID
               value: "1000"
