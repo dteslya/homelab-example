@@ -18,7 +18,7 @@ spec:
       containers:
         - name: immich-server
           # https://github.com/immich-app/immich/releases — keep in lockstep with immich-machine-learning
-          image: ghcr.io/immich-app/immich-server:v3.4.3
+          image: ghcr.io/immich-app/immich-server:v4.0.1
           envFrom:
             - configMapRef:
                 name: immich-env
@@ -50,6 +50,9 @@ spec:
               mountPath: /external/alice
               subPath: icloud/alice
               readOnly: true
+            # Re-downloadable data (reverse geocoding etc.), recommended since v4
+            - name: cache
+              mountPath: /cache
           # The microservices worker (metadata extraction, thumbnails) runs in this
           # container too and peaks well above 2Gi while working through a large library
           resources:
@@ -59,6 +62,9 @@ spec:
             limits:
               memory: 4Gi
       volumes:
+        - name: cache
+          emptyDir:
+            sizeLimit: 5Gi
         - name: photos-library
           persistentVolumeClaim:
             claimName: photos-library
