@@ -21,7 +21,7 @@ spec:
       enableServiceLinks: false
       containers:
         - name: paperless
-          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.2
+          image: ghcr.io/paperless-ngx/paperless-ngx:3.6.3
           envFrom:
             - configMapRef:
                 name: paperless-env
