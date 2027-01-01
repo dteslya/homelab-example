@@ -3,4 +3,5 @@ kind: Kustomization
 resources:
   - configmap.yaml
   - secret.yaml
-  - cronjob.yaml
+  - secret-api-key.yaml
+  - deployment.yaml

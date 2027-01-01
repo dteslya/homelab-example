@@ -1,0 +1,78 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: recyclarr
+  namespace: media
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: recyclarr
+  template:
+    metadata:
+      labels:
+        app: recyclarr
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        # Since v9 the image runs the Recyclarr server, which syncs on the
+        # schedule in settings.yml (server.schedule.cron). Sync by hand with
+        # `kubectl -n media exec deploy/recyclarr -- recyclarr sync`.
+        - name: recyclarr
+          image: ghcr.io/recyclarr/recyclarr:9
+          env:
+            - name: TZ
+              value: "Etc/UTC"
+            - name: RECYCLARR_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: recyclarr-api-key
+                  key: RECYCLARR_API_KEY
+          envFrom:
+            - secretRef:
+                name: recyclarr-secrets
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            - name: config
+              mountPath: /config
+            - name: recyclarr-configs
+              mountPath: /config/configs
+              readOnly: true
+            - name: recyclarr-settings
+              mountPath: /config/settings.yml
+              subPath: settings.yml
+              readOnly: true
+          resources:
+            requests:
+              cpu: 10m
+              memory: 128Mi
+            limits:
+              memory: 512Mi
+      volumes:
+        # State (guide clones, cache) is rebuilt on start, so no PVC.
+        - name: config
+          emptyDir: {}
+        - name: recyclarr-configs
+          configMap:
+            name: recyclarr-config
+            items:
+              - key: sonarr.yml
+                path: sonarr.yml
+              - key: radarr.yml
+                path: radarr.yml
+        - name: recyclarr-settings
+          configMap:
+            name: recyclarr-config
+            items:
+              - key: settings.yml
+                path: settings.yml

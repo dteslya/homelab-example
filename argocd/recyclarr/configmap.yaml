@@ -4,6 +4,13 @@ metadata:
   name: recyclarr-config
   namespace: media
 data:
+  # Recyclarr v9 server settings. TZ is Etc/UTC (09:00 = the old 05:00 UTC CronJob).
+  settings.yml: |
+    server:
+      schedule:
+        cron: 0 9 * * *
+      logging:
+        format: text
   sonarr.yml: |
     sonarr:
       web-1080p:
