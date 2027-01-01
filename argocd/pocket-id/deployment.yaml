@@ -15,9 +15,19 @@ spec:
       labels:
         app: pocket-id
     spec:
+      # v3 no longer takes PUID/PGID or chowns anything; the data files
+      # belong to 1000:1000 (the v2 PUID), so run as that user.
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 1000
+        runAsGroup: 1000
+        fsGroup: 1000
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: pocket-id
-          image: ghcr.io/pocket-id/pocket-id:v2.19.3
+          image: ghcr.io/pocket-id/pocket-id:v3.6.0
           env:
             - name: APP_URL
               value: https://id.lab.example.com
@@ -26,10 +36,6 @@ spec:
               value: "true"
             - name: TZ
               value: "Etc/UTC"
-            - name: PUID
-              value: "1000"
-            - name: PGID
-              value: "1000"
             - name: ENCRYPTION_KEY
               valueFrom:
                 secretKeyRef:
@@ -38,9 +44,16 @@ spec:
           ports:
             - name: webui
               containerPort: 1411
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
           volumeMounts:
             - name: data
               mountPath: /app/data
+            # GeoLite DB and default profile pictures; rebuilt on start, no backup
+            - name: cache
+              mountPath: /app/cache
           readinessProbe:
             httpGet:
               path: /healthz
@@ -51,8 +64,11 @@ spec:
               cpu: 50m
               memory: 64Mi
             limits:
-              memory: 256Mi
+              memory: 512Mi
       volumes:
         - name: data
           persistentVolumeClaim:
             claimName: pocket-id-data-iscsi
+        - name: cache
+          emptyDir:
+            sizeLimit: 512Mi

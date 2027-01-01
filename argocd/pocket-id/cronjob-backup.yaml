@@ -20,6 +20,14 @@ spec:
       template:
         spec:
           restartPolicy: Never
+          # Same user as the server: it owns the data files, and a root
+          # process could leave root-owned SQLite -wal/-shm files behind
+          securityContext:
+            runAsNonRoot: true
+            runAsUser: 1000
+            runAsGroup: 1000
+            seccompProfile:
+              type: RuntimeDefault
           # Same node as Pocket ID: the PVC is an RWO iSCSI volume, which
           # attaches to one node at a time
           affinity:
@@ -32,15 +40,15 @@ spec:
           containers:
             - name: export
               # Same image as the server, so the export matches the DB schema
-              image: ghcr.io/pocket-id/pocket-id:v2.19.3
+              image: ghcr.io/pocket-id/pocket-id:v3.6.0
+              # The v3 image is distroless (no shell). A failed export leaves
+              # the previous pocket-id.zip in place, so no temp file + mv.
               workingDir: /app
-              command:
-                - sh
-                - -c
-                - |
-                  set -e
-                  /app/pocket-id export --path /backups/pocket-id.zip.tmp
-                  mv /backups/pocket-id.zip.tmp /backups/pocket-id.zip
+              command: ["/app/pocket-id", "export", "--path", "/backups/pocket-id.zip"]
+              securityContext:
+                allowPrivilegeEscalation: false
+                capabilities:
+                  drop: ["ALL"]
               env:
                 - name: ENCRYPTION_KEY
                   valueFrom:
@@ -52,6 +60,8 @@ spec:
                   mountPath: /app/data
                 - name: backups
                   mountPath: /backups
+                - name: cache
+                  mountPath: /app/cache
               resources:
                 requests:
                   cpu: 50m
@@ -65,3 +75,5 @@ spec:
             - name: backups
               persistentVolumeClaim:
                 claimName: backups
+            - name: cache
+              emptyDir: {}
